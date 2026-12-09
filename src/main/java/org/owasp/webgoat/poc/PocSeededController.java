@@ -12,8 +12,10 @@ public class PocSeededController {
 
   @GetMapping("/poc/user")
   public String find(@RequestParam String name) throws SQLException {
-    try (Connection c = dataSource.getConnection(); Statement s = c.createStatement()) {
-      ResultSet rs = s.executeQuery("SELECT * FROM users WHERE name = '" + name + "'"); // seeded SQL injection
+    try (Connection c = dataSource.getConnection();
+        PreparedStatement ps = c.prepareStatement("SELECT * FROM users WHERE name = ?")) {
+      ps.setString(1, name); // fixed: parameterized query
+      ResultSet rs = ps.executeQuery();
       return rs.next() ? rs.getString(1) : "none";
     }
   }

@@ -256,7 +256,7 @@
     <dependency>
       <groupId>org.yaml</groupId>
       <artifactId>snakeyaml</artifactId>
-      <version>1.33</version> <!-- CVE-2022-1471, seeded for the PoC -->
+      <version>2.2</version> <!-- PoC fix: upgraded from 1.33 (CVE-2022-1471) -->
     </dependency>
     <dependency>
       <groupId>org.apache.commons</groupId>
