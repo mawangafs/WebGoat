@@ -495,6 +495,12 @@
       <artifactId>junit-platform-launcher</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- Aikido PoC: deliberately outdated snakeyaml (known CVEs, e.g. CVE-2022-1471) -->
+    <dependency>
+      <groupId>org.yaml</groupId>
+      <artifactId>snakeyaml</artifactId>
+      <version>1.33</version>
+    </dependency>
   </dependencies>
 
   <repositories>
